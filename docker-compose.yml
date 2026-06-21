@@ -1,0 +1,19 @@
+services:
+  tomcat:
+    image: tomcat:latest
+    container_name: my-tomcat
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: my-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: tomcatdb
+      MYSQL_USER: tomcatuser
+      MYSQL_PASSWORD: tomcatpass123
+    ports:
+      - "3306:3306"
